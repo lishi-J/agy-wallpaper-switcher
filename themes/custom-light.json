@@ -1,0 +1,27 @@
+{
+  "id": "custom-light",
+  "label": "Custom Wallpaper",
+  "mode": "light",
+  "seeds": {
+    "background": "#f8fafc",
+    "foreground": "#0f172a",
+    "primary": "#4f46e5",
+    "primaryForeground": "#ffffff",
+    "card": "#ffffffc7",
+    "sidebar": "#f1f5f9c7",
+    "cardStrong": "#ffffffc7",
+    "sidebarStrong": "#f1f5f9c7"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/wallpapers/default-bg.png",
+      "rendering": "auto",
+      "opacity": 0.85
+    },
+    "chat": {
+      "src": "assets/wallpapers/default-bg.png",
+      "rendering": "auto",
+      "opacity": 0.18
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "custom-dark",
+  "label": "Custom Wallpaper",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0f111a",
+    "foreground": "#e6e9f5",
+    "primary": "#818cf8",
+    "primaryForeground": "#0f111a",
+    "card": "#171a27cc",
+    "sidebar": "#131622cc",
+    "cardStrong": "#171a27cc",
+    "sidebarStrong": "#131622cc"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/wallpapers/Gemini-mxycr2vb.png",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/wallpapers/Gemini_bg-mxyed5hj.png",
+      "rendering": "auto",
+      "opacity": 1
+    }
+  }
+}

@@ -1,0 +1,6 @@
+assets/wallpapers/*
+!assets/wallpapers/default-bg.png
+!assets/wallpapers/default-nebula.svg
+*.tmp
+.DS_Store
+Thumbs.db

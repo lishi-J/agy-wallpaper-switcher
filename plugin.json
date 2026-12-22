@@ -1,0 +1,21 @@
+{
+  "name": "agy-wallpaper-switcher",
+  "displayName": "Wallpaper Switcher",
+  "description": "Manage and switch custom Home, Chat, and Chat Column wallpapers for Antigravity from a side-pane UI.",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "lishi-J",
+    "url": "https://github.com/lishi-J"
+  },
+  "homepage": "https://github.com/lishi-J/agy-wallpaper-switcher",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lishi-J/agy-wallpaper-switcher"
+  },
+  "suggestedPrompts": [
+    "Open the Wallpaper Switcher panel",
+    "Adjust my chat wallpaper opacity for better readability",
+    "Help me pick a matching accent color for my wallpaper"
+  ]
+}
