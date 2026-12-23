@@ -3,23 +3,23 @@
   "label": "Custom Wallpaper",
   "mode": "dark",
   "seeds": {
-    "background": "#0f111a",
-    "foreground": "#e6e9f5",
-    "primary": "#818cf8",
+    "background": "#24273a",
+    "foreground": "#f0f4ff",
+    "primary": "#38bdf8",
     "primaryForeground": "#0f111a",
-    "card": "#171a27cc",
-    "sidebar": "#131622cc",
-    "cardStrong": "#171a27cc",
-    "sidebarStrong": "#131622cc"
+    "card": "#171a2700",
+    "sidebar": "#13162200",
+    "cardStrong": "#171a2700",
+    "sidebarStrong": "#13162200"
   },
   "wallpapers": {
     "home": {
-      "src": "assets/wallpapers/Gemini-mxycr2vb.png",
+      "src": "assets/wallpapers/default-bg.png",
       "rendering": "auto",
       "opacity": 1
     },
     "chat": {
-      "src": "assets/wallpapers/Gemini_bg-mxyed5hj.png",
+      "src": "assets/wallpapers/default-bg.png",
       "rendering": "auto",
       "opacity": 1
     }

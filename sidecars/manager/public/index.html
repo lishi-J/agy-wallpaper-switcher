@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper Switcher</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="titleText">🖼️ 壁纸切换器</h1>
+      <div id="subText" class="sub">无大小限制 · 大图自动压为高清 WebP · 支持拖拽与 Ctrl+V 粘贴</div>
+    </div>
+    <button id="langBtn" class="lang-btn" title="Switch Language">EN</button>
+  </header>
+
+  <div class="tabs">
+    <button class="tab active" data-mode="dark" id="tabDark">🌙 深色主题</button>
+    <button class="tab" data-mode="light" id="tabLight">☀️ 浅色主题</button>
+  </div>
+
+  <section class="card">
+    <div class="card-title">
+      <span id="libraryTitle">本地壁纸库</span>
+      <div class="title-right">
+        <button id="randomBtn" class="mini-btn" title="随机换一张壁纸">🎲 随机</button>
+        <span id="count" class="muted-count"></span>
+      </div>
+    </div>
+    <div id="dropzone" class="dropzone">点击、拖拽多图或 Ctrl+V 粘贴图片（自动适配体积）</div>
+    <input id="fileInput" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+    <div id="gallery" class="gallery"></div>
+  </section>
+
+  <section class="card" id="surfacesCard">
+    <div class="card-title">
+      <span id="surfaceTitle">背景与外观</span>
+      <label class="toggle-wrap" title="修改后自动防抖保存并刷新主题">
+        <input id="autoApply" type="checkbox" checked>
+        <span id="autoApplyLabel">实时应用</span>
+      </label>
+    </div>
+
+    <div id="previewBox" class="preview-box">
+      <div id="previewBg" class="preview-bg"></div>
+      <div class="preview-ui">
+        <div id="previewSidebar" class="preview-sidebar">
+          <span class="p-dot"></span>
+          <span class="p-line short"></span>
+          <span class="p-line"></span>
+        </div>
+        <div class="preview-main">
+          <div id="previewText" class="preview-prose">Aa 正文可读性预览</div>
+          <div id="previewCard" class="preview-card">
+            <span class="p-line"></span>
+            <span id="previewBtn" class="preview-accent-btn">Apply</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="surfaces"></div>
+
+    <div class="divider"></div>
+
+    <div class="row">
+      <label id="tintLabel">界面底色风格</label>
+      <div id="tintPills" class="tint-pills"></div>
+    </div>
+
+    <div class="row">
+      <label for="cardOpacity" id="cardOpLabel">卡片 / 气泡不透明度</label>
+      <input id="cardOpacity" type="range" min="0" max="100" value="70">
+      <span id="cardOpacityVal" class="val">70%</span>
+    </div>
+
+    <div class="row">
+      <label for="sidebarOpacity" id="sidebarOpLabel">侧边栏不透明度</label>
+      <input id="sidebarOpacity" type="range" min="0" max="100" value="70">
+      <span id="sidebarOpacityVal" class="val">70%</span>
+    </div>
+
+    <div class="row">
+      <label for="borderlessToggle" id="borderlessLabel">隐藏内部边框线（无边框）</label>
+      <label class="toggle-wrap">
+        <input id="borderlessToggle" type="checkbox">
+        <span id="borderlessState">关闭</span>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button id="saveBtn" class="primary">💾 保存并刷新主题</button>
+      <button id="clearBtn" class="ghost">清空壁纸</button>
+    </div>
+    <div id="status" class="status"></div>
+    <div id="tipText" class="tip">首次使用请在 <b>Settings → Appearance → Preset</b> 选中 <b>Custom Wallpaper</b>；之后每次保存都会自动热更新。聊天区建议可见度 15%～30%。</div>
+  </section>
+
+<script src="/assets/app.js"></script>
+</body>
+</html>

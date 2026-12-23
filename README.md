@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-34d399?style=flat-square)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero-ec4899?style=flat-square)](#architecture)
-[![Version](https://img.shields.io/badge/Version-1.0.0-6366f1?style=flat-square)](plugin.json)
+[![Version](https://img.shields.io/badge/Version-1.1.0-6366f1?style=flat-square)](plugin.json)
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -28,26 +28,28 @@ Built strictly on Antigravity's official **Theme Plugin** and **Sidecar Web UI**
 ## Features
 
 - **Ready Out of the Box**: Ships with a built-in default wallpaper (`assets/wallpapers/default-bg.png`) preconfigured for both **Dark** and **Light** `Custom Wallpaper` presets.
-- **Drag & Drop Local Gallery**: Upload images directly from your computer, preview thumbnails in the side pane, assign any image with one click, or delete unused files.
+- **No Upload Size Limit (Auto WebP Compression)**: Upload 4K/8K static PNG/JPG/WebP files of any size — files over Antigravity's 4 MiB host limit are automatically resized and compressed to high-quality WebP in the browser before saving.
+- **Batch Upload, Drag & Drop, and `Ctrl+V` Paste**: Drop multiple images at once or paste directly from the clipboard; thumbnails show usage badges (`H` / `C` / `Col`), support one-click random pick, and require inline confirmation before deletion.
 - **Independent Surface Controls**:
   - **Home (`home`)** — background behind the Home view.
   - **Chat (`chat`)** — full conversation pane background.
   - **Chat Column (`chatColumn`)** — reading-column layered background.
+  - Surfaces start unselected to prevent accidental overwrites when browsing your gallery.
 - **Fine-Grained Visual Tuning**:
   - **Image Visibility (`5%–100%`)** per surface (`opacity`).
   - **Scaling Mode**: Smooth (`auto`) or Pixel Art (`pixelated`).
-  - **UI Card & Sidebar Opacity (`15%–100%`)**: Adjust frosted translucency for cards, input composer, and sidebar (`card`, `sidebar`, `cardStrong`, `sidebarStrong`).
-  - **Accent Color**: Live color picker for the theme `primary` seed.
-- **Paired Dark & Light Themes**: Configure separate wallpapers, opacities, and accents for Dark mode (`custom-dark.json`) and Light mode (`custom-light.json`).
-- **Live Hot-Reload**: Saving writes atomically to `themes/custom-{dark,light}.json`; Antigravity picks up changes automatically without restarting.
-- **Animated Wallpaper Support**: Works with animated `.webp` and CSS-animated `.svg` wallpapers.
+  - **Independent Card & Sidebar Opacity (`0%–100%`)**: Tune cards/bubbles and sidebar translucency separately all the way down to `0%` full transparency.
+  - **Hide Inner Borders (Borderless Mode)**: Optionally set `border`, `cardBorder`, `borderStrong`, and `cardBorderStrong` to transparent for a seamless full-bleed canvas.
+  - **Surface Tint Presets**: Switch surface tint palettes (Midnight / Obsidian / Warm / Plum for Dark; Clean / Paper / Mist for Light).
+- **Live Mini-Preview & Auto-Apply**: Preview readability in real time inside the side pane, with optional debounced auto-save for instant hot-reload.
+- **Adaptive Dark/Light & Bilingual UI**: Side-pane UI follows system light/dark mode and includes a one-click **EN / 中文** toggle.
 
 ## Supported Formats & Limits
 
-| Format | Max Size | Notes |
+| Format | Host Limit | Notes |
 | :--- | :--- | :--- |
-| `.png`, `.jpg`, `.jpeg` | `<= 4 MiB` | Standard static wallpapers |
-| `.webp` | `<= 4 MiB` | Supports both static and **animated WebP** |
+| `.png`, `.jpg`, `.jpeg` | `<= 4 MiB` (auto-compressed if larger) | Static images over 4 MiB are auto-converted to WebP |
+| `.webp` | `<= 4 MiB` | Supports both static (auto-compressed if > 4 MiB) and **animated WebP** |
 | `.svg` | `<= 512 KiB` | Supports native inline CSS `@keyframes` animations |
 | `.gif` | Not supported | Convert `.gif` / `.mp4` to animated `.webp` (`<= 4 MiB`) first |
 
@@ -101,10 +103,14 @@ agy-wallpaper-switcher/
 └── sidecars/
     └── manager/
         ├── sidecar.json             # AUX_PANE sidecar descriptor
-        └── server.mjs               # Zero-dependency Node HTTP server & UI
+        ├── server.mjs               # Zero-dependency Node HTTP API & static server
+        └── public/
+            ├── index.html           # Side-pane UI markup
+            ├── style.css            # Adaptive dark/light styles
+            └── app.js               # Gallery, auto-compression & live preview logic
 ```
 
-- **Local-only & secure**: The sidecar binds strictly to `127.0.0.1`, validates Antigravity's `ANTIGRAVITY_SIDECAR_UI_TOKEN` with constant-time comparison, enforces file extension & size limits, blocks path traversal, and writes theme JSONs atomically.
+- **Local-only & secure**: The sidecar binds strictly to `127.0.0.1`, validates Antigravity's `ANTIGRAVITY_SIDECAR_UI_TOKEN` with constant-time comparison, checks file magic bytes, sets `immutable` caching and SVG sandbox CSP headers, blocks path traversal, and writes theme JSONs atomically.
 - **No external dependencies**: Uses only built-in Node.js modules (`node:http`, `node:fs`, `node:crypto`, `node:path`).
 
 ## Uninstall

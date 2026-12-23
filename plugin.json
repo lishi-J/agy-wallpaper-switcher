@@ -2,7 +2,7 @@
   "name": "agy-wallpaper-switcher",
   "displayName": "Wallpaper Switcher",
   "description": "Manage and switch custom Home, Chat, and Chat Column wallpapers for Antigravity from a side-pane UI.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "logo": "assets/logo.svg",
   "author": {
     "name": "lishi-J",
@@ -16,6 +16,6 @@
   "suggestedPrompts": [
     "Open the Wallpaper Switcher panel",
     "Adjust my chat wallpaper opacity for better readability",
-    "Help me pick a matching accent color for my wallpaper"
+    "Enable borderless mode and make my sidebar fully transparent"
   ]
 }
